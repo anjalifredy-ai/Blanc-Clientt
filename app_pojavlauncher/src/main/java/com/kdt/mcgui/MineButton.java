@@ -20,8 +20,9 @@ public class MineButton extends androidx.appcompat.widget.AppCompatButton {
 	}
 
 	public void init() {
-		setTypeface(ResourcesCompat.getFont(getContext(), R.font.noto_sans_bold));
-		setBackground(ResourcesCompat.getDrawable(getResources(), R.drawable.mine_button_background, null));
+		setTypeface(ResourcesCompat.getFont(getContext(), R.font.blanc_bold));
+		setBackground(ResourcesCompat.getDrawable(getResources(), R.drawable.blanc_btn_primary, null));
+		setTextColor(0xFFFFFFFF);
 		setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimensionPixelSize(R.dimen._13ssp));
 	}
 

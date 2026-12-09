@@ -8,13 +8,51 @@
 	android:layout_width="fill_parent"
 	android:layout_height="fill_parent"
 	android:orientation="vertical"
-	android:background="@color/background_app"
+	android:background="@android:color/transparent"
 	>
-	<ScrollView
-		android:layout_width="match_parent"
+	<TextView
+		android:id="@+id/blanc_title"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="@dimen/_20sdp"
+		android:layout_marginBottom="@dimen/_4sdp"
+		android:text="Blanc Client"
+		android:textColor="#FFFFFF"
+		android:textSize="@dimen/_34ssp"
+		android:textStyle="bold"
+		app:layout_constraintBottom_toTopOf="@id/blanc_sub"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintEnd_toStartOf="@id/menu_panel_guide" />
+	<TextView
+		android:id="@+id/blanc_sub"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="@dimen/_20sdp"
+		android:layout_marginBottom="@dimen/_12sdp"
+		android:text="Pick a version below and launch"
+		android:textColor="#B8C0E8"
+		android:textSize="@dimen/_12ssp"
+		app:layout_constraintBottom_toTopOf="@id/mc_version_spinner"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintEnd_toStartOf="@id/menu_panel_guide" />
+	<androidx.constraintlayout.widget.Guideline
+		android:id="@+id/menu_panel_guide"
+		android:layout_width="0dp"
 		android:layout_height="0dp"
+		android:orientation="vertical"
+		app:layout_constraintGuide_percent="0.62"/>
+	<ScrollView
+		android:layout_width="0dp"
+		android:layout_height="0dp"
+		android:background="@drawable/blanc_card"
+		android:layout_marginStart="@dimen/_8sdp"
+		android:layout_marginEnd="@dimen/_14sdp"
+		android:layout_marginBottom="@dimen/_14sdp"
+		android:padding="@dimen/_6sdp"
+		app:layout_constraintStart_toEndOf="@id/menu_panel_guide"
+		app:layout_constraintEnd_toEndOf="parent"
 		app:layout_constraintTop_toTopOf="parent"
-		app:layout_constraintBottom_toTopOf="@id/mc_version_spinner">
+		app:layout_constraintBottom_toBottomOf="parent">
 		<androidx.constraintlayout.widget.ConstraintLayout
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content">
@@ -89,8 +127,10 @@
 	<com.kdt.mcgui.mcVersionSpinner
 		android:id="@+id/mc_version_spinner"
 		android:layout_width="0dp"
-		android:layout_height="@dimen/_52sdp"
-		android:background="@android:color/transparent"
+		android:layout_height="@dimen/_46sdp"
+		android:layout_marginStart="@dimen/_20sdp"
+		android:layout_marginBottom="@dimen/_12sdp"
+		android:background="@drawable/blanc_pill"
 		android:drawableEnd="@drawable/spinner_arrow"
 
 		app:drawableEndSize="@dimen/padding_heavy"
@@ -100,41 +140,32 @@
 
 		app:layout_constraintBottom_toTopOf="@id/play_button"
 		app:layout_constraintEnd_toStartOf="@+id/edit_profile_button"
-		app:layout_constraintStart_toStartOf="parent" />
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintWidth_max="@dimen/_230sdp"
+		app:layout_constraintHorizontal_bias="0" />
 
 	<ImageButton
 		android:id="@+id/edit_profile_button"
-		android:layout_width="@dimen/_52sdp"
-		android:layout_height="@dimen/_52sdp"
-		android:background="?android:attr/selectableItemBackground"
-
+		android:layout_width="@dimen/_46sdp"
+		android:layout_height="@dimen/_46sdp"
+		android:layout_marginStart="@dimen/_6sdp"
+		android:background="@drawable/blanc_pill"
 		android:src="@drawable/ic_edit_profile"
 		app:layout_constraintBottom_toBottomOf="@+id/mc_version_spinner"
-		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintStart_toEndOf="@+id/mc_version_spinner"
 		app:layout_constraintTop_toTopOf="@+id/mc_version_spinner" />
 
 
-	<!-- This view is for cosmetic purpose only -->
-	<View
-		android:id="@+id/_background_display_view"
-		android:layout_width="match_parent"
-		android:layout_height="0dp"
-		android:background="@color/background_bottom_bar"
-		android:translationZ="-1dp"
-
-		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintTop_toTopOf="@id/mc_version_spinner" />
-
 	<com.kdt.mcgui.MineButton
 		android:id="@+id/play_button"
-		android:layout_width="match_parent"
-		android:layout_height="@dimen/_62sdp"
-
-		android:layout_marginHorizontal="@dimen/_17sdp"
-		android:layout_marginBottom="@dimen/_15sdp"
+		android:layout_width="@dimen/_160sdp"
+		android:layout_height="@dimen/_46sdp"
+		android:layout_marginStart="@dimen/_20sdp"
+		android:layout_marginBottom="@dimen/_14sdp"
 
 		android:textAllCaps="true"
 		android:text="@string/main_play"
+		app:layout_constraintStart_toStartOf="parent"
 		app:layout_constraintBottom_toBottomOf="parent"
 		/>
 
